@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  /* Editorial Color Palette */
+  --color-dark-bg: #0a0a0c;
+  --color-dark-surface: #121216;
+  --color-dark-card: #18181f;
+  --color-dark-border: rgba(255, 255, 255, 0.12);
+
+  --color-neon-yellow: #e2ff00;
+  --color-neon-emerald: #00f59b;
+  --color-crimson: #ff2e4d;
+  --color-cobalt: #2563eb;
+  --color-violet: #8b5cf6;
+
+  --color-light-bg: #f6f5f0;
+  --color-light-surface: #ffffff;
+  --color-light-card: #ffffff;
+  --color-light-border: rgba(0, 0, 0, 0.12);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-dark-bg: var(--color-dark-bg);
+  --color-dark-surface: var(--color-dark-surface);
+  --color-dark-card: var(--color-dark-card);
+  --color-dark-border: var(--color-dark-border);
+
+  --color-neon-yellow: var(--color-neon-yellow);
+  --color-neon-emerald: var(--color-neon-emerald);
+  --color-crimson: var(--color-crimson);
+  --color-cobalt: var(--color-cobalt);
+  --color-violet: var(--color-violet);
+
+  --color-light-bg: var(--color-light-bg);
+  --color-light-surface: var(--color-light-surface);
+  --color-light-card: var(--color-light-card);
+  --color-light-border: var(--color-light-border);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-neon-yellow);
+  color: #000000;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #33333e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-yellow);
+}
+
+/* 3D & Perspective utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Ground shadow under floating photo cutout */
+.ground-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.4) 45%,
+    transparent 75%
+  );
+  filter: blur(14px);
+}
+
+/* Shimmering Animated Gradient Text */
+@keyframes shimmerGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-shimmer {
+  background-size: 200% 200%;
+  animation: shimmerGradient 6s ease infinite;
+}
+
+/* Marquee scrolling animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+/* Kinetic outline typography effect */
+.text-stroke-white {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  color: transparent;
+}
+
+.text-stroke-yellow {
+  -webkit-text-stroke: 1.5px #e2ff00;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-marquee,
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-neon-yellow);
+  outline-offset: 3px;
+}
